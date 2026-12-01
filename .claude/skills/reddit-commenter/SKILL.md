@@ -10,6 +10,13 @@ license: MIT
 
 ---
 
+## Workflow Modes
+
+- **Single comment** — follow this file (`SKILL.md`), Steps 1-8 below.
+- **Batch mode** (e.g. "Fill today's quota", "Run in batch mode", "Consume all remaining quota") — read `BATCH.md` in this skill directory and follow it instead.
+
+---
+
 ## Required Tool: Chrome MCP (mcp-chrome)
 
 This skill uses **mcp-chrome** (Chrome MCP Server) to interact with Reddit. It drives your real Chrome browser, so your existing Reddit login session is reused automatically.
