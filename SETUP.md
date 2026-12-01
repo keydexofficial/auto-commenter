@@ -19,16 +19,19 @@ This guide will help you set up the Auto-Commenter project for Reddit automation
 
 ### Required
 
-- **Claude Desktop** or **Claude CLI**
-  - Download from: https://claude.ai/download
+- **An MCP-capable client** (Claude Desktop, Claude Code, or Langcli)
   - Make sure you're logged in
 
-- **Node.js** (v16 or higher)
+- **Google Chrome** with the **mcp-chrome** extension installed
+  - Extension + setup: https://langcli.com/docs/chrome_use
+  - mcp-chrome drives your real browser, so your Reddit login is reused automatically
+
+- **Node.js** (v20 or higher — required by `mcp-chrome-bridge`)
   - Download from: https://nodejs.org/
   - Verify installation: `node --version`
 
 - **Reddit Account**
-  - You'll need to be logged into Reddit in your browser
+  - You'll be logged into Reddit in the same Chrome browser the extension controls
   - Account should be in good standing (not new or flagged)
 
 ### Recommended
@@ -44,32 +47,42 @@ This guide will help you set up the Auto-Commenter project for Reddit automation
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/auto-commenter.git
+git clone git@github.com:keydexofficial/auto-commenter.git
 cd auto-commenter
 ```
 
-### Step 2: Install Dependencies
+### Step 2: Install Dependencies & the mcp-chrome Bridge
 
 ```bash
 npm install
 ```
 
-This installs the Playwright MCP server.
+Then make sure the mcp-chrome bridge is available:
+
+- **Langcli**: nothing extra to install — `mcp-chrome-bridge` is already bundled with Langcli. Just load the Chrome extension (see Prerequisites) and enable `mcp-chrome` via `/mcp`.
+- **Other clients** (Claude Desktop / Claude Code): install it globally:
+  ```bash
+  npm install -g mcp-chrome-bridge
+  ```
+
+Either way, the bridge exposes a local MCP server at `http://127.0.0.1:12306/mcp`.
 
 ### Step 3: Verify MCP Setup
 
-Check that `.mcp/settings.json` exists and contains:
+This project ships a `.mcp.json` that points your MCP client at mcp-chrome:
 
 ```json
 {
-  "playwright": {
-    "command": "npx",
-    "args": [
-      "@playwright/mcp@latest"
-    ]
+  "mcpServers": {
+    "mcp-chrome": {
+      "type": "http",
+      "url": "http://127.0.0.1:12306/mcp"
+    }
   }
 }
 ```
+
+> In **Langcli**, mcp-chrome is built in — just enable it via `/mcp`. Other MCP clients pick up `.mcp.json` automatically.
 
 ---
 
@@ -206,7 +219,7 @@ Save the personalization guide as:
 ### If Something Goes Wrong
 
 - Check that you're logged into Reddit
-- Verify Playwright MCP is installed: `npx @playwright/mcp@latest --version`
+- Verify mcp-chrome is connected: open the mcp-chrome extension and confirm it shows connected, and that `mcp-chrome-bridge` is installed globally
 - Make sure personalization file exists
 - Check Claude's error messages
 

@@ -31,9 +31,9 @@ Before contributing, please:
 
 ### Prerequisites
 
-- Claude Desktop or Claude CLI
-- Playwright MCP server
-- Node.js (for MCP setup)
+- An MCP-capable client (Claude Desktop, Claude Code, or Langcli)
+- mcp-chrome (Chrome extension; the bridge is bundled in Langcli, install globally for other clients)
+- Node.js v20+ (for the mcp-chrome bridge when not using Langcli)
 - Git
 
 ### Installation Steps
@@ -49,6 +49,8 @@ Before contributing, please:
    ```bash
    npm install
    ```
+   - **Langcli**: `mcp-chrome-bridge` is bundled — just load the mcp-chrome Chrome extension and enable `mcp-chrome` via `/mcp`.
+   - **Other clients**: also run `npm install -g mcp-chrome-bridge`, then load the extension.
 
 4. Create your personalization file (see README.md)
 

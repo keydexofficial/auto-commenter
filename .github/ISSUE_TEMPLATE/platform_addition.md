@@ -19,7 +19,7 @@ Explain why this platform would be valuable for the project.
 ### API/Automation Access
 
 - Does the platform have an API?
-- Can it be automated with browser automation (Playwright)?
+- Can it be automated with browser automation (mcp-chrome)?
 - Are there rate limits?
 - Are there authentication requirements?
 
