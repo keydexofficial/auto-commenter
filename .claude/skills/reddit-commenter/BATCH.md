@@ -20,9 +20,9 @@ Start batch mode with these commands:
 1. Check tracking/reddit/today's-date.md (create from template.md if missing)
 2. Check current comment count by subreddit
 3. Calculate remaining quota:
-   - Total 24 (8 subreddits × 3)
+   - Sum the Daily Limit of each target subreddit from resources/subreddits.md (single source of truth)
    - Subtract today's written comments
-   - Remaining quota = 24 - Today's written comments
+   - Remaining quota = total daily limit - today's written comments
 ```
 
 ---
@@ -38,18 +38,18 @@ Start batch mode with these commands:
     ↓
 [3] Start comment writing loop for that subreddit
     ↓
-    [3-1] Execute SKILL.md Step 1-8 (write single comment)
+    [3-1] Execute SKILL.md Step 2-8 (write single comment; Step 1 skipped — subreddit already selected in [2])
     ↓
     [3-2] Update tracking file
     ↓
     [3-3] Report progress
     ↓
-    [3-4] Check that subreddit's quota
-          - Under 3 → back to [3-1]
-          - Completed 3 → to [4]
+    [3-4] Check that subreddit's quota (its Daily Limit from resources/subreddits.md)
+          - Under limit → back to [3-1]
+          - Limit reached → to [4]
           - No suitable posts → to [4]
     ↓
-[4] Move to next subreddit (wait 5-15 minutes)
+[4] Move to next subreddit (wait 10-15 minutes)
     ↓
 [5] Check overall termination condition
     ↓
@@ -73,9 +73,9 @@ Start batch mode with these commands:
 
 | Situation | Wait Time |
 |-----------|-----------|
-| Between comments in same subreddit | None |
-| Between subreddit transitions | 5-15 minutes |
-| Can't find suitable post | Move to next subreddit (wait 5-15 minutes) |
+| Between comments in same subreddit | 5-10 minutes |
+| Between subreddit transitions | 10-15 minutes |
+| Can't find suitable post | Move to next subreddit (wait 10-15 minutes) |
 
 ### Execution Example
 
@@ -101,7 +101,7 @@ r/ClaudeAI complete → Wait 10 min → Move to r/Cursor
 
 Batch execution terminates when one of the following is met:
 
-1. **Quota complete**: All subreddit quotas complete (24)
+1. **Quota complete**: All subreddit quotas complete (sum of Daily Limits in resources/subreddits.md)
 2. **No posts**: No suitable posts in all subreddits
 3. **User interruption**: User requests stop
 4. **Error occurred**: After 3 consecutive failures
@@ -187,5 +187,5 @@ r/LocalLLaMA skipped - No suitable posts
 
 
 
-> Single comment workflow (Step 1-8): See SKILL.md
+> Single comment workflow (Step 1-8): See SKILL.md. In batch mode, Step 1 is skipped because the subreddit is pre-selected.
 > Personalization review: See resources/personalization_reddit.md

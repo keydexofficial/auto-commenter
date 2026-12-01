@@ -2,6 +2,7 @@
 
 > This file is used as a template when creating tracking files for new dates.
 > File name format: `YYYY-MM-DD.md` (e.g., 2026-01-12.md)
+> Daily Limit per subreddit and Promotion policy come from `resources/subreddits.md` — keep these rows in sync.
 
 ---
 

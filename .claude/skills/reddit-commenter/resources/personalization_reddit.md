@@ -221,7 +221,7 @@ Glad to meet someone who is very interested in this topic. If you are interested
 5. Compare with other comments today - structure/length repetition?
 6. Does it look like you wrote it?
 
-PASS → Post / FAIL → Revise and re-review
+PASS → Post / FAIL → Revise and re-review (max 3 rounds; then skip the post or ask the user)
 ```
 
 ---

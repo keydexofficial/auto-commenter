@@ -6,16 +6,19 @@
 
 ## Target Subreddit List
 
-| Subreddit | Subscribers | Daily Limit |
-|-----------|-------------|-------------|
-| r/WebDev | ~2.8M | 3 |
-| r/ClaudeAI | ~180K | 3 |
-| r/Cursor | ~30K | 3 |
-| r/LocalLLaMA | ~450K | 3 |
-| r/ChatGPT | ~6.9M | 3 |
-| r/SideProject | ~330K | 3 |
-| r/Obsidian | ~190K | 3 |
-| r/Rag | ~15K | 3 |
+| Subreddit | Subscribers | Daily Limit | Promotion |
+|-----------|-------------|-------------|-----------|
+| r/WebDev | ~2.8M | 3 | Forbidden (except Showoff Saturday) |
+| r/ClaudeAI | ~180K | 3 | Limited |
+| r/Cursor | ~30K | 3 | Limited |
+| r/LocalLLaMA | ~450K | 3 | Forbidden |
+| r/ChatGPT | ~6.9M | 3 | Limited |
+| r/SideProject | ~330K | 3 | Allowed |
+| r/Obsidian | ~190K | 3 | Limited |
+| r/Rag | ~15K | 3 | Forbidden |
+
+> **Promotion policy** — `Forbidden`: never mention or link your product (value-only comments). `Limited`: only when naturally relevant, no hard links. `Allowed`: promotion-friendly, but still no spam.
+> `Daily Limit` is the single source of truth for quotas — SKILL.md, BATCH.md and tracking files all derive from this column.
 
 ---
 

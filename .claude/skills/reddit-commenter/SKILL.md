@@ -35,6 +35,7 @@ This skill uses **mcp-chrome** (Chrome MCP Server) to interact with Reddit. It d
 - **Direct navigation**: Navigate directly to URLs with `chrome_navigate` rather than clicking elements (prevents click errors, saves tokens)
 - **Concise instructions**: Pass only minimal instructions like "Navigate to [URL]", "Click [element]", "Type: [text]"
 - **Element refs**: `chrome_read_page` returns elements with `ref_*` identifiers; pass that `ref` to `chrome_click_element` / `chrome_computer`
+- **Refs expire**: `ref_*` values are tied to the current snapshot. After any navigation, scroll, or click that changes the page, call `chrome_read_page` again to get fresh refs before the next action
 - **⚠️ No screenshots**: Do NOT use `chrome_screenshot`. Always use only `chrome_read_page` for page verification (accessibility tree is sufficient)
 - **⚠️ Rich-text editors**: Reddit's comment box is a contenteditable editor. Use `chrome_computer` with `action="type"` (real typing) — `chrome_fill_or_select` sets `.value` and may not work on contenteditable
 
@@ -51,8 +52,8 @@ This skill uses **mcp-chrome** (Chrome MCP Server) to interact with Reddit. It d
 
 2. Check activity status table by subreddit:
    - How many comments posted in each subreddit today
-   - Check subreddits under daily limit (3)
-   - Check last comment time (minimum 5-10 minute intervals)
+   - Check subreddits under their per-subreddit Daily Limit (see resources/subreddits.md)
+   - Check last comment time (minimum 5-10 minute interval within the same subreddit)
 
 3. Select next subreddit for commenting:
    - Prioritize subreddits with no activity today or under limit
@@ -164,7 +165,8 @@ This skill uses **mcp-chrome** (Chrome MCP Server) to interact with Reddit. It d
 
 3. Review process:
    • All items PASS → Proceed to Step 6
-   • Any violation → Revise comment and re-review from Step 5 beginning
+   • Any violation → Revise comment and re-review (max 3 rounds)
+   • Still failing after 3 rounds → skip this post (or ask the user); never loop indefinitely
 
 ```
 
@@ -180,12 +182,18 @@ This skill uses **mcp-chrome** (Chrome MCP Server) to interact with Reddit. It d
 2. Input comment content
    → chrome_computer(action="type", ref=comment box ref, text=reviewed comment)
    (Reddit uses a contenteditable editor — use chrome_computer typing, not chrome_fill_or_select)
+   → chrome_read_page() and confirm the editor content matches the reviewed comment before submitting
 
 3. Click post button
    → chrome_click_element(post button ref)
 
-4. Secure comment URL
-   → Copy comment permalink after posting
+4. ⚠️ Verify the comment actually posted (do NOT assume success)
+   → chrome_computer(action="wait") to wait for the new comment or a result toast
+   → chrome_read_page() and confirm the comment now appears under the post
+   → If an error toast appears (e.g. "Something went wrong" / rate limit), treat as failure — go to error handling, do NOT record as success
+
+5. Secure comment URL
+   → Copy the real comment permalink from the rendered comment (not a guess)
 ```
 
 ### Step 7: Judge Potential Customer (Optional)
@@ -253,3 +261,4 @@ Update tracking/reddit/[today's-date].md file:
    - E.g.: Only minimal instructions like "Navigate to [URL]", "Click comment box", "Type: [text]"
    - Prevent errors from excessive input tokens
 8. **⚠️ Post Navigation**: Use chrome_navigate directly with URL instead of clicking post (prevents click errors)
+9. **⚠️ Promotion blacklist**: In subreddits marked `Forbidden` in `resources/subreddits.md`, NEVER mention or link your product — provide value only. Violating strict communities (e.g. r/LocalLLaMA) gets you banned
